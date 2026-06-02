@@ -1,0 +1,505 @@
+/* ========== 基础样式 & 渐变背景 ========== */
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: #f0f0f0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', 'PingFang SC', Roboto, system-ui, -apple-system, sans-serif;
+    padding: 16px 12px;
+    margin: 0;
+}
+
+h3 {
+    text-align: center;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: #ddd;
+    margin: 12px 0;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin-bottom: 24px;
+    border-radius: 20px;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ===== 第一个表格 - 响应式固定布局 ===== */
+.expense-table {
+    width: 80%;
+    min-width: 500px;
+    table-layout: fixed;
+    /* 使用 separate + border-spacing 来保证圆角被正确裁剪 */
+    border-collapse: separate;
+    border-spacing: 0;
+    background: white;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+/* 基准列宽（用于电脑，手机通过媒体查询覆盖） */
+.expense-table th:nth-child(1) { width: 45px; }
+.expense-table th:nth-child(2) { width: 95px; }
+.expense-table th:nth-child(3) { width: 60px; }
+.expense-table th:nth-child(4) { width: 60px; }
+.expense-table th:nth-child(5) { width: 85px; }
+.expense-table th:nth-child(6) { width: 85px; }
+.expense-table th:nth-child(7) { width: 80px; }
+
+.expense-table th,
+.expense-table td {
+    border: 1px solid #e0e0e0;
+    padding: 10px 6px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 44px;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.expense-table th {
+    background: #2c2c2c;
+    font-weight: 600;
+    color: white;
+    font-size: 0.85rem;
+}
+
+.expense-table tbody tr:hover {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+/* 月份合并单元格 */
+.expense-table td.merged-month-cell {
+    background: var(--bg-month-merged);
+    vertical-align: middle;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* 日期合并单元格 */
+.expense-table td.merged-date-cell {
+    background: var(--bg-date-merged);
+    vertical-align: middle;
+    text-align: center;
+    font-weight: 500;
+}
+
+.row-number-style {
+    text-align: center;
+    background: #fafafa;
+    color: #555;
+    font-weight: 500;
+}
+
+/* ===== 编辑输入框 ===== */
+.edit-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 4px 8px !important;
+    margin: 0 !important;
+    border: 2px solid #aaa;
+    border-radius: 20px;
+    box-sizing: border-box;
+    font-size: 12px !important;
+    outline: none;
+    background: white;
+    height: 32px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    font-family: inherit;
+}
+
+.edit-input:focus {
+    border-color: #555;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+/* 金额列右对齐 */
+.expense-table td:nth-child(7) .edit-input {
+    text-align: right;
+}
+
+.merged-month-cell .edit-input,
+.merged-date-cell .edit-input {
+    text-align: center;
+}
+
+/* ===== 第二个表格 ===== */
+.category-table {
+    width: 80%;
+    min-width: 300px;
+    /* 使用 separate + border-spacing 来保证圆角能被背景裁剪 */
+    border-collapse: separate;
+    border-spacing: 0;
+    background: white;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    table-layout: fixed;  /* 添加：固定表格布局，让列宽平均分配 */
+}
+
+.category-table th,
+.category-table td {
+    border: 1px solid #e0e0e0;
+    padding: 10px 12px;
+    text-align: left;
+    word-break: break-word;
+    white-space: normal;
+}
+
+.category-table th {
+    background: #3a3a3a;
+    font-weight: 600;
+    color: white;
+}
+
+/* 修复：为表头、表尾单元格添加圆角，避免背景色遮挡表格圆角 */
+.category-table thead th:first-child { border-top-left-radius: 20px; }
+.category-table thead th:last-child { border-top-right-radius: 20px; }
+.category-table tbody tr:last-child td:first-child { border-bottom-left-radius: 20px; }
+.category-table tbody tr:last-child td:last-child { border-bottom-right-radius: 20px; }
+
+/* 新增：让所有列等宽 */
+.category-table th,
+.category-table td {
+    width: 33.33%;  /* 3列平均分配 */
+}
+
+/* ========== 按钮统一风格 ========== */
+button,
+.add-btn,
+.del-btn,
+.del-specify-btn {
+    background: #3a3a3a !important;
+    color: white !important;
+    border: none !important;
+    padding: 8px 18px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 4px 5px;
+    box-shadow: none;
+    white-space: nowrap;
+}
+
+button:hover,
+.add-btn:hover,
+.del-btn:hover,
+.del-specify-btn:hover {
+    background: #555 !important;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+#balanceInput {
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 40px;
+    padding: 8px 16px;
+    width: auto;
+    min-width: 150px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    text-align: center;
+    cursor: default;
+}
+
+.tip-text {
+    font-size: 12px;
+    color: #666;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+    padding: 6px 14px;
+    display: inline-block;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+}
+.dd {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+a {
+    color: #f798e1;
+    text-decoration: none;
+    border-bottom: 1px dashed #888;
+}
+
+/* ========== 主题切换样式 ========== */
+.theme-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.theme-btn {
+    padding: 6px 14px !important;
+    font-size: 12px !important;
+    border-radius: 30px !important;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid rgba(255,255,255,0.3) !important;
+}
+
+.theme-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+/* 自动刷新按钮专属样式（比主题按钮更小） */
+#summaryAutoToggle {
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+    border-radius: 18px !important;
+    margin-left: 8px !important;
+}
+
+/* ========== 主题配色变量 ========== */
+:root {
+    --bg-body: #f0f0f0;
+    --bg-table-header: #2c2c2c;
+    --bg-table-header2: #3a3a3a;
+    --bg-month-merged: #d9d9d9;   /* 月份合并底色（更深） */
+    --bg-date-merged: #f0f0f0;    /* 日期合并底色（更浅） */
+    --btn-bg: #3a3a3a;
+    --btn-hover: #555;
+    --btn-active: #2c2c2c;
+    --border-color: #e0e0e0;
+    --text-header: white;
+    --text-primary: #333;
+    --shadow-color: rgba(0,0,0,0.08);
+}
+
+body.theme-mint {
+    --bg-body: #e0f2e9;
+    --bg-table-header: #2d6a4f;
+    --bg-table-header2: #40916c;
+    --bg-month-merged: #b8dfcf;   /* 薄荷绿：月份更深 */
+    --bg-date-merged: #d8f3e8;    /* 薄荷绿：日期更浅 */
+    --btn-bg: #2d6a4f;
+    --btn-hover: #40916c;
+    --btn-active: #1b4d3e;
+    --border-color: #c8e6df;
+    --text-primary: #1b4d3e;
+}
+
+body.theme-coffee {
+    --bg-body: #fef3e2;
+    --bg-table-header: #b45f2b;
+    --bg-table-header2: #c47a44;
+    --bg-month-merged: #e2ceb0;   /* 奶茶：月份更深 */
+    --bg-date-merged: #f5e5cf;    /* 奶茶：日期更浅 */
+    --btn-bg: #b45f2b;
+    --btn-hover: #c47a44;
+    --btn-active: #8b4513;
+    --border-color: #f0dbb6;
+    --text-primary: #6b3a1f;
+}
+
+body.theme-ocean {
+    --bg-body: #e3f2fd;
+    --bg-table-header: #1a6f8c;
+    --bg-table-header2: #2289a8;
+    --bg-month-merged: #c0deec;   /* 海洋：月份更深 */
+    --bg-date-merged: #e0f2f7;    /* 海洋：日期更浅 */
+    --btn-bg: #1a6f8c;
+    --btn-hover: #2289a8;
+    --btn-active: #0e4d62;
+    --border-color: #cce7f0;
+    --text-primary: #0d4d62;
+}
+
+body.theme-lavender {
+    --bg-body: #f3eef7;
+    --bg-table-header: #7b6cb0;
+    --bg-table-header2: #9485c7;
+    --bg-month-merged: #cfc0e8;   /* 薰衣草：月份更深 */
+    --bg-date-merged: #ede7f5;    /* 薰衣草：日期更浅 */
+    --btn-bg: #7b6cb0;
+    --btn-hover: #9485c7;
+    --btn-active: #5e4e8c;
+    --border-color: #e0d6ed;
+    --text-primary: #4a3a7a;
+}
+
+body {
+    background: var(--bg-body);
+}
+
+.expense-table th {
+    background: var(--bg-table-header);
+    color: var(--text-header);
+}
+
+.category-table th {
+    background: var(--bg-table-header2);
+    color: var(--text-header);
+}
+
+.expense-table th, .expense-table td,
+.category-table th, .category-table td {
+    border-color: var(--border-color);
+}
+
+button, .add-btn, .del-btn, .del-specify-btn {
+    background: var(--btn-bg) !important;
+}
+
+button:hover, .add-btn:hover, .del-btn:hover, .del-specify-btn:hover {
+    background: var(--btn-hover) !important;
+}
+
+.expense-table, .category-table {
+    box-shadow: 0 12px 28px var(--shadow-color);
+}
+
+/* ========== 📱 手机端强力适配 ========== */
+@media (max-width: 680px) {
+    body {
+        padding: 12px 8px;
+    }
+    
+    h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+    
+    .table-wrap {
+        overflow-x: auto;
+        margin-bottom: 18px;
+        border-radius: 16px;
+    }
+    
+    .expense-table {
+        min-width: 560px;
+        table-layout: fixed;
+    }
+    
+    .expense-table th:nth-child(1) { width: 40px; }
+    .expense-table th:nth-child(2) { width: 80px; }
+    .expense-table th:nth-child(3) { width: 55px; }
+    .expense-table th:nth-child(4) { width: 55px; }
+    .expense-table th:nth-child(5) { width: 75px; }
+    .expense-table th:nth-child(6) { width: 75px; }
+    .expense-table th:nth-child(7) { width: 70px; }
+    
+    .expense-table th, .expense-table td {
+        padding: 8px 4px;
+        font-size: 11px;
+        height: 42px;
+    }
+    
+    .category-table {
+        min-width: 280px;
+    }
+    
+    .category-table th, .category-table td {
+        padding: 8px 8px;
+        font-size: 11px;
+    }
+    
+    .controls {
+        gap: 6px;
+        justify-content: center;
+    }
+    
+    button, .add-btn, .del-btn, .del-specify-btn {
+        padding: 6px 12px;
+        font-size: 11px;
+        margin: 3px 4px;
+    }
+    
+    #balanceInput {
+        min-width: 130px;
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+    
+    .tip-text {
+        font-size: 10px;
+        padding: 4px 12px;
+    }
+    
+    .edit-input {
+        padding: 2px 6px !important;
+        font-size: 10px !important;
+        height: 30px !important;
+        border-radius: 16px !important;
+    }
+    
+    .theme-btn {
+        padding: 4px 12px !important;
+        font-size: 11px !important;
+    }
+}
+
+@media (max-width: 550px) {
+    .expense-table {
+        min-width: 540px;
+    }
+    
+    .expense-table th:nth-child(1) { width: 36px; }
+    .expense-table th:nth-child(2) { width: 75px; }
+    .expense-table th:nth-child(3) { width: 50px; }
+    .expense-table th:nth-child(4) { width: 50px; }
+    .expense-table th:nth-child(5) { width: 70px; }
+    .expense-table th:nth-child(6) { width: 70px; }
+    .expense-table th:nth-child(7) { width: 68px; }
+    
+    button, .add-btn, .del-btn, .del-specify-btn {
+        padding: 5px 10px;
+        font-size: 10px;
+    }
+    
+    #balanceInput {
+        min-width: 115px;
+        font-size: 10px;
+        padding: 5px 8px;
+    }
+}
+
+tfoot .control-row td {
+    padding: 8px 4px !important;
+}
+
+.category-table td:nth-child(3) {
+    word-break: break-word;
+    white-space: normal;
+    line-height: 1.4;
+}
+

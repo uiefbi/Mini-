@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Mini记账本 - 优雅消费明细</title>
+    <link rel="stylesheet" href="./样式.css">
+    <link rel="icon" type="image/png" href="银行__现金__硬币__美元__金钱__支付图标(Bank_-256px_爱给网_aigei_com.png">
+</head>
+<body>
+
+<h3>📋 每月消费明细表</h3>
+<div style="text-align: center; margin-bottom: 8px;">
+    <div class="theme-buttons">
+        <button class="theme-btn" data-theme="default" style="background:#3a3a3a;">默认</button>
+        <button class="theme-btn" data-theme="mint" style="background:#2d6a4f;">薄荷</button>
+        <button class="theme-btn" data-theme="coffee" style="background:#b45f2b;">奶茶</button>
+        <button class="theme-btn" data-theme="ocean" style="background:#1a6f8c;">海洋</button>
+        <button class="theme-btn" data-theme="lavender" style="background:#7b6cb0;">薰衣草</button>
+    </div>
+</div>
+<hr>
+
+<div class="table-wrap">
+    <table id="dataTable" class="expense-table">
+        <thead>
+            <tr>
+                <th>#</th><th>项目</th><th>月份</th><th>日期</th><th>收入/支出</th><th>类别</th><th>金额(¥)</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+        <tfoot>
+            <tr class="control-row">
+                <td colspan="7" style="text-align: center; background: transparent; border: none;">
+                    <div class="controls">
+                        <button id="addRowBtn" type="button" class="add-btn">增加行</button>
+                        <button id="deleteSpecifyRowBtn" type="button" class="del-specify-btn">删除指定行</button>
+                        <button id="calculateTotalBtn" type="button" class="add-btn">计算余额</button>
+                        <input type="text" id="balanceInput" placeholder="点击计算余额" readonly>
+                        <button id="deleteLastRowBtn" type="button" class="del-btn">删除最后一行</button>
+                        <!-- 新增两个按钮 -->
+                        <button id="exportBtn" type="button" class="add-btn" style="background: #2196F3;">📤 导出</button>
+                        <label for="importFileInput" class="add-btn" style="background: #607d8b; cursor: pointer; display: inline-block; padding: 8px 18px; border-radius: 40px;">📥 导入</label>
+                        <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                    </div>
+                </td>
+            </tr>
+            <tr class="control-row">
+                <td colspan="7" style="text-align: center; background: transparent; border: none;">
+                    <span class="tip-text">双击任意单元格编辑 | 月份/日期自动补全 | 移动端可横向滚动查看完整表格</span>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<div class="table-wrap">
+    <table id="summaryTable" class="category-table">
+        <caption style="text-align:left; padding:8px 12px; font-weight:600">每月分类支出汇总
+            <button id="summaryRefreshBtn" class="add-btn" style="margin-left:12px; padding:4px 10px; font-size:12px">刷新</button>
+            <button id="summaryAutoToggle" class="theme-btn" style="margin-left:8px; padding:4px 10px; font-size:12px; opacity:0.8">自动刷新：关</button>
+        </caption>
+        <thead>
+            <tr><th style="width:90px">月份</th><th>食品餐饮</th><th>交通出行</th><th>购物消费</th><th>社交娱乐</th><th>学习教育</th><th>医疗健康</th><th>其他</th></tr>
+        </thead>
+        <tbody id="summaryBody">
+            <!-- JS 会在此处渲染每月各类别支出汇总 -->
+        </tbody>
+    </table>
+</div>
+
+<div class="table-wrap">
+    <table id="categoryTable" class="category-table">
+        <thead>
+            <tr><th>#</th><th>类别一览</th><th>主要内容</th></tr>
+        </thead>
+        <tbody>
+            <tr><td style="text-align:center">1</td><td>食品餐饮</td><td>三餐、零食饮料、奶茶咖啡等</td></tr>
+            <tr><td style="text-align:center">2</td><td>交通出行</td><td>公交、地铁、打车等</td></tr>
+            <tr><td style="text-align:center">3</td><td>购物消费</td><td>衣服鞋子、日用品等</td></tr>
+            <tr><td style="text-align:center">4</td><td>社交娱乐</td><td>会员充值、影音、游戏等</td></tr>
+            <tr><td style="text-align:center">5</td><td>学习教育</td><td>书籍、网课、资料等</td></tr>
+            <tr><td style="text-align:center">6</td><td>医疗健康</td><td>看病、买药等</td></tr>
+            <tr><td style="text-align:center">7</td><td>其他</td><td>话费及其他杂项</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<hr>
+<div class="dd">本人纯小白，欢迎各位大佬前来提建议！</div>
+<div class="dd">Outlook邮箱：Luck6791@outlook.com</div>
+
+<div id="customModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000;">
+    <div style="background: white; padding: 30px; border-radius: 20px; text-align: center; max-width: 300px; margin: auto; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+        <h3>欢迎使用Mini记账本</h3>
+        <p>这是一个轻量化记账工具，没有太多的样式，仅仅保留了记账的基本功能</p>
+        <p>说明书/注意事项</p>
+        <ul style="text-align: left; margin: 20px 0; padding-left: 20px;">
+            <hr>
+            <li>双击已合并的表格单元格进行修改时，会从第一行开始修改(月份/日期)</li>
+            <hr>
+            <li>清理浏览器缓存等行为会导致数据丢失，请定期备份数据，避免导致数据丢失</li>
+            <hr>
+            <li>样式方面确实太过单调，希望大家见谅，喵白君已经在积极修改了</li>
+            <hr>
+            <li>另外欢迎大家积极建议，由于喵白君技艺不精，只能劳烦大家主动发邮件了</li>
+        </ul>
+        <button id="closeModalBtn" type="button" style="margin-top: 10px; padding: 6px 20px; background: #3a3a3a; color: white; border: none; border-radius: 20px; cursor: pointer;">已阅</button>
+    </div>
+</div>
+
+<script src="./JS.js"></script>
+</body>
+</html>

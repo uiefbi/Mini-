@@ -1,0 +1,186 @@
+[
+  {
+    "name": "生活费",
+    "month": "5",
+    "date": "28",
+    "many": "收入",
+    "category": "生活费",
+    "price": "500"
+  },
+  {
+    "name": "吃饭",
+    "month": "5",
+    "date": "28",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "12"
+  },
+  {
+    "name": "拼多多-牛奶",
+    "month": "5",
+    "date": "28",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "24.4"
+  },
+  {
+    "name": "吃饭",
+    "month": "5",
+    "date": "29",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "5.5"
+  },
+  {
+    "name": "吃饭",
+    "month": "5",
+    "date": "29",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "8"
+  },
+  {
+    "name": "超市（水+雪糕）",
+    "month": "5",
+    "date": "29",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "5.5"
+  },
+  {
+    "name": "腾讯公益",
+    "month": "5",
+    "date": "29",
+    "many": "支出",
+    "category": "其他",
+    "price": "6.99"
+  },
+  {
+    "name": "吃饭",
+    "month": "5",
+    "date": "29",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "10"
+  },
+  {
+    "name": "吃饭",
+    "month": "5",
+    "date": "29",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "19.9"
+  },
+  {
+    "name": "取餐",
+    "month": "5",
+    "date": "30",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "34"
+  },
+  {
+    "name": "吃饭",
+    "month": "5",
+    "date": "30",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "13.8"
+  },
+  {
+    "name": "打车-去市里",
+    "month": "5",
+    "date": "31",
+    "many": "支出",
+    "category": "交通出行",
+    "price": "35.79"
+  },
+  {
+    "name": "共享单车",
+    "month": "5",
+    "date": "31",
+    "many": "支出",
+    "category": "交通出行",
+    "price": "9"
+  },
+  {
+    "name": "理发",
+    "month": "5",
+    "date": "31",
+    "many": "支出",
+    "category": "其他",
+    "price": "40"
+  },
+  {
+    "name": "羊杂汤",
+    "month": "5",
+    "date": "31",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "17"
+  },
+  {
+    "name": "路上买水喝",
+    "month": "5",
+    "date": "31",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "3"
+  },
+  {
+    "name": "路上买笔和本",
+    "month": "5",
+    "date": "31",
+    "many": "支出",
+    "category": "学习教育",
+    "price": "4.5"
+  },
+  {
+    "name": "打车回学校",
+    "month": "5",
+    "date": "31",
+    "many": "支出",
+    "category": "交通出行",
+    "price": "33.01"
+  },
+  {
+    "name": "吃饭",
+    "month": "5",
+    "date": "31",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "13.2"
+  },
+  {
+    "name": "拼多多-饼干",
+    "month": "5",
+    "date": "31",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "7.8"
+  },
+  {
+    "name": "拼多多-面包",
+    "month": "5",
+    "date": "31",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "8.7"
+  },
+  {
+    "name": "1688-饼干",
+    "month": "5",
+    "date": "31",
+    "many": "支付宝",
+    "category": "食品餐饮",
+    "price": "10.2"
+  },
+  {
+    "name": "吃饭",
+    "month": "6",
+    "date": "1",
+    "many": "支出",
+    "category": "食品餐饮",
+    "price": "10"
+  }
+]
